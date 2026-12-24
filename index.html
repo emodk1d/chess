@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f0d9b5"><title>шахматы</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+<main class="layout">
+<section class="play">
+  <div class="heading"><div><p class="eyebrow">ПАРТИЯ</p><h1>Шахматы</h1></div></div>
+  <div class="board-card">
+    <div class="player"><span class="avatar black-avatar">♚</span><div><b>Чёрные</b><small id="black-state">Ожидают хода</small></div><i id="black-indicator"></i></div>
+    <div class="board-wrap"><div class="board-row"><div class="coords ranks" id="ranks-left"></div><div id="board" class="board" aria-label="Шахматная доска"></div></div><div class="coords files" id="files-bottom"></div></div>
+    <div class="player bottom"><span class="avatar white-avatar">♔</span><div><b>Белые</b><small id="white-state">Ваш ход</small></div><i id="white-indicator"></i></div>
+  </div>
+</section>
+<aside class="panel">
+  <section class="panel-card status-card"><p class="eyebrow">ТЕКУЩИЙ СТАТУС</p><div class="status-line"><span id="status-icon">♙</span><div><h2 id="turn">Ход белых</h2><p id="status">Выберите фигуру, чтобы сделать ход.</p></div></div></section>
+  <section class="panel-card"><div class="card-title"><h3>Управление</h3><small>Быстрые действия</small></div>
+    <button class="action" id="undo"><span>↶</span><div><b>Отменить ход</b><small>Вернуть предыдущую позицию</small></div></button>
+    <button class="action" id="flip-side"><span>⇅</span><div><b>Перевернуть доску</b><small>Изменить ориентацию</small></div></button>
+    <button class="action" id="restart"><span>⟳</span><div><b>Начать заново</b><small>Новая партия</small></div></button>
+  </section>
+  <section class="panel-card"><div class="card-title"><h3>Ходы партии</h3><small id="move-count">0 ходов</small></div><div id="history" class="history"><p class="empty">Здесь появятся сделанные ходы.</p></div></section>
+</aside>
+</main><footer>CHESS</footer>
+</div><script src="script.js"></script>
+</body></html>
