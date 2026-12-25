@@ -1,4 +1,3 @@
-// Простая реализация шахмат на обычных массивах и функциях.
 const boardElement = document.getElementById('board');
 const pieces = {wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 let board, turn, selected, options, castle, history, moveList, lastMove, flipped, finished;
@@ -27,7 +26,6 @@ function findKing(pos,who) {
   return null;
 }
 function attacked(pos,r,c,by) {
-  // Пешки атакуют по диагонали.
   const pawnRow=r+(by==='w'?1:-1);
   for(const dc of [-1,1]) if(inside(pawnRow,c+dc)&&pos[pawnRow][c+dc]===by+'p') return true;
   const knight=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
@@ -76,7 +74,6 @@ function possibleMoves(pos,r,c,rights) {
     for(const [dr,dc] of jumps) addStep(pos,list,who,r+dr,c+dc);
   } else if(type==='k') {
     for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) if(dr||dc) addStep(pos,list,who,r+dr,c+dc);
-    // Короткая и длинная рокировка.
     const home=who==='w'?7:0,enemy=who==='w'?'b':'w';
     if(r===home&&c===4&&!inCheck(pos,who)) {
       if(rights[who+'K']&&pos[home][7]===who+'r'&&!pos[home][5]&&!pos[home][6]&&
